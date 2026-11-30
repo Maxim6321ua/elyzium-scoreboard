@@ -1,0 +1,19 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "endstone-scoreboard"
+version = "1.0.0"
+description = "Скорборд збоку екрана: нік, ранг, час до кінця рангу, баланси, онлайн, пінг, TPS"
+requires-python = ">=3.10"
+dependencies = ["endstone>=0.11.0"]
+
+[project.entry-points.endstone]
+scoreboard = "endstone_scoreboard:ScoreboardPlugin"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/endstone_scoreboard"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/endstone_scoreboard/lang.json" = "endstone_scoreboard/lang.json"
